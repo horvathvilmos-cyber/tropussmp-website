@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Kosár – TropusSMP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
+                        url('hatter.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color:white;
+            font-family:Segoe UI, sans-serif;
+            margin:0;
+        }
+        header {
+            background:#0b1018ee;
+            padding:15px;
+            border-bottom:1px solid #ffffff22;
+        }
+        nav a {
+            color:#a0a7b5;
+            margin-right:20px;
+            text-decoration:none;
+            font-weight:500;
+        }
+        nav a:hover { color:#4cffd2; }
+        .container {
+            max-width:900px;
+            margin:40px auto;
+            padding:20px;
+            background:rgba(5,7,11,0.9);
+            border-radius:14px;
+            border:1px solid #ffffff22;
+        }
+        .cart-items {
+            background:rgba(11,16,24,0.9);
+            padding:20px;
+            border-radius:12px;
+            border:1px solid #ffffff22;
+            margin-bottom:20px;
+        }
+        .cart-footer {
+            display:flex;
+            flex-direction:column;
+            align-items:flex-start;
+            gap:10px;
+        }
+        .btn {
+            padding:10px 18px;
+            background:#4cffd2;
+            color:black;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        .brand-tag {
+            position: fixed;
+            top: 10px;
+            right: 15px;
+            color: #4cffd2;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 9999;
+            font-family: Segoe UI, sans-serif;
+            text-shadow:0 0 6px #000;
+        }
+        a { color:#4cffd2; }
+    </style>
+</head>
+<body>
+
+<div class="brand-tag">TropusSMP</div>
+
+<header>
+    <nav>
+        <a href="index.html">Főmenü</a>
+        <a href="rangok.html">Rangok</a>
+        <a href="kosar.html">Kosár</a>
+        <a href="aszf.html">ÁSZF</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Kosár</h1>
+
+    <div class="cart-items" id="cartItems">Kosár betöltése...</div>
+    <div class="cart-footer" id="cartFooter"></div>
+</div>
+
+<script>
+function getCartFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const price = params.get("price");
+    const item = params.get("item");
+    if (!name || !price || !item) return null;
+    return { name, price: parseInt(price, 10), item };
+}
+
+const cart = getCartFromUrl();
+const cartItemsDiv = document.getElementById("cartItems");
+const cartFooterDiv = document.getElementById("cartFooter");
+
+if (!cart) {
+    cartItemsDiv.innerHTML =
+        'A kosár üres. Menj a <a href="rangok.html">Rangok</a> oldalra.';
+} else {
+    cartItemsDiv.innerHTML = `
+        <p><strong>Kosárba tett rang:</strong></p>
+        <ul><li>${cart.name} – ${cart.price} Ft (30 napos)</li></ul>
+        <p><strong>Fizetendő összeg:</strong> ${cart.price} Ft</p>
+    `;
+    cartFooterDiv.innerHTML = `
+        <div>A vásárlással elfogadod az <a href="aszf.html">ÁSZF-et</a>.</div>
+        <a class="btn" href="fizetes.html?item=${encodeURIComponent(cart.item)}&name=${encodeURIComponent(cart.name)}&price=${cart.price}">
+            Fizetés
+        </a>
+    `;
+}
+</script>
+
+</body>
+</html>

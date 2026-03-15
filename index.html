@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>TropusSMP – Főmenü</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.70), rgba(0,0,0,0.70)),
+                        url('hatter.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color:white;
+            font-family:Segoe UI, sans-serif;
+            margin:0;
+        }
+        header {
+            background:#0b1018ee;
+            padding:15px;
+            border-bottom:1px solid #ffffff22;
+        }
+        nav a {
+            color:#a0a7b5;
+            margin-right:20px;
+            text-decoration:none;
+            font-weight:500;
+        }
+        nav a:hover { color:#4cffd2; }
+        .hero {
+            max-width:900px;
+            margin:40px auto;
+            padding:40px 20px;
+            background:rgba(5,7,11,0.9);
+            border-radius:14px;
+            border:1px solid #ffffff22;
+            text-align:center;
+        }
+        .ip-box {
+            display:inline-block;
+            padding:10px 20px;
+            border:1px dashed #4cffd2;
+            border-radius:10px;
+            margin-top:10px;
+        }
+        .discord {
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#4cffd2;
+            color:black;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:600;
+        }
+        .btn-nav, .btn-aszf {
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 22px;
+            background:#00e6a8;
+            color:black;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        .btn-aszf {
+            background:#4cffd2;
+            margin-left:10px;
+        }
+        .online-box {
+            margin-top:20px;
+            font-size:1.1rem;
+            color:#4cffd2;
+        }
+        .paypal-info {
+            margin-top:30px;
+            font-size:0.95rem;
+            color:#a0a7b5;
+        }
+        .warning {
+            margin-top:25px;
+            font-size:1rem;
+            color:#ff6f6f;
+            font-weight:600;
+        }
+        .brand-tag {
+            position: fixed;
+            top: 10px;
+            right: 15px;
+            color: #4cffd2;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 9999;
+            font-family: Segoe UI, sans-serif;
+            text-shadow:0 0 6px #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="brand-tag">TropusSMP</div>
+
+<header>
+    <nav>
+        <a href="index.html">Főmenü</a>
+        <a href="rangok.html">Rangok</a>
+        <a href="kosar.html">Kosár</a>
+        <a href="aszf.html">ÁSZF</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>TropusSMP – Rangvásárlás</h1>
+
+    <div class="ip-box">IP: d116746e.play.servcity.org</div>
+
+    <div class="online-box" id="onlinePlayers">Játékosok betöltése...</div>
+
+    <a class="discord" href="https://discord.gg/3urV8SJBMB" target="_blank">Csatlakozás Discordra</a>
+    <br>
+    <a class="btn-nav" href="rangok.html">Navigálás a rangokhoz</a>
+    <a class="btn-aszf" href="aszf.html">ÁSZF megtekintése</a>
+
+    <div class="warning">
+        Ez a TropusSMP hivatalos webshopja, kérjük vigyázzanak az átverésekre.
+    </div>
+
+    <div class="paypal-info">
+        Fizetés PayPal-lal történik • További fizetési módok később érkeznek.
+    </div>
+</section>
+
+<script>
+async function loadPlayers() {
+    try {
+        const response = await fetch("https://api.mcsrvstat.us/2/d116746e.play.servcity.org");
+        const data = await response.json();
+
+        if (data && data.online) {
+            document.getElementById("onlinePlayers").innerHTML =
+                "Online játékosok: " + data.players.online + " / " + data.players.max;
+        } else {
+            document.getElementById("onlinePlayers").innerHTML =
+                "A szerver jelenleg offline vagy nem elérhető.";
+        }
+    } catch (e) {
+        document.getElementById("onlinePlayers").innerHTML =
+            "Nem sikerült lekérni a játékosok számát.";
+    }
+}
+
+loadPlayers();
+setInterval(loadPlayers, 30000);
+</script>
+
+</body>
+</html>

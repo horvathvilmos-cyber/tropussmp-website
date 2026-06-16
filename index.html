@@ -110,7 +110,7 @@
 <section class="hero">
     <h1>TropusSMP – Rangvásárlás</h1>
 
-    <div class="ip-box">IP: d116746e.play.servcity.org</div>
+    <div class="ip-box">IP: TropusMetwork.mcserver.host</div>
 
     <div class="online-box" id="onlinePlayers">Játékosok betöltése...</div>
 
@@ -131,7 +131,7 @@
 <script>
 async function loadPlayers() {
     try {
-        const response = await fetch("https://api.mcsrvstat.us/2/d116746e.play.servcity.org");
+        const response = await fetch("https://api.mcsrvstat.us/2/TropusNetwork.mcserver.host");
         const data = await response.json();
 
         if (data && data.online) {
